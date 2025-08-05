@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gojo AI - The Strongest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Quicksand:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <div id="particles-js"></div>
+    <div class="gradient-overlay"></div>
+
+    <div id="loading-screen" class="hidden">
+        <div class="loading-spinner">
+            <div class="infinity-loader"></div>
+            <p>Summoning the strongest...</p>
+        </div>
+    </div>
+
+    <div id="landing-page">
+        <div class="landing-content">
+            <div class="title-container">
+                <h1 id="landing-title">
+                    <span class="title-glow">悟</span>
+                    <div class="domain-expansion">∞</div>
+                </h1>
+                <div class="subtitle-wrapper">
+                    <p id="landing-subtitle">Domain Expansion: Unlimited AI</p>
+                    <div class="power-indicator">
+                        <div class="power-bar"></div>
+                        <span>Power Level: ∞</span>
+                    </div>
+                </div>
+            </div>
+            <button id="enter-btn" class="glass-btn">
+                <i class="fas fa-bolt"></i>
+                <span>Enter Domain</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+        <div class="floating-elements">
+            <div class="float-element"></div>
+            <div class="float-element"></div>
+            <div class="float-element"></div>
+        </div>
+    </div>
+
+    <div id="app-container" aria-hidden="true">
+        <div id="bot-container" class="fade-in glass-container">
+            <header class="enhanced-header">
+                <div class="header-bg-pattern"></div>
+                <button id="mode-toggle" class="icon-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="header-content">
+                    <div class="avatar-container">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23a7b4ff' opacity='0.3'/%3E%3Ctext x='50' y='60' text-anchor='middle' fill='%23fff' font-size='40' font-family='serif'%3E悟%3C/text%3E%3C/svg%3E" alt="Gojo" class="avatar">
+                        <div class="avatar-glow"></div>
+                    </div>
+                    <h1 class="main-title">
+                        <span class="name-part">Gojo</span>
+                        <span class="ai-part">AI</span>
+                        <span class="version" id="version">v2.1</span>
+                    </h1>
+                    <div class="status-badge">
+                        <div class="status-dot"></div>
+                        <span id="credit">The Honored One</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="model-info" class="model-panel">
+                <div class="model-section">
+                    <div class="model-label">
+                        <i class="fas fa-brain"></i>
+                        <span>Text Model</span>
+                    </div>
+                    <span id="model-text" class="model-value">✨ GPT-4o</span>
+                </div>
+                <div class="model-section">
+                    <div class="model-label">
+                        <i class="fas fa-image"></i>
+                        <span>Image Model</span>
+                    </div>
+                    <span id="model-image" class="model-value">🖼️ Imagen 3</span>
+                </div>
+                <div class="control-buttons">
+                    <button class="control-btn" id="switch-models">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Switch</span>
+                    </button>
+                    <button class="control-btn danger" id="switch-dan">
+                        <i class="fas fa-fire"></i>
+                        <span>DAN</span>
+                    </button>
+                    <button class="control-btn" id="library-btn">
+                        <i class="fas fa-book"></i>
+                        <span>Library</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="thinking-bar" class="hidden">
+                <div class="thinking-progress"></div>
+                <div class="thinking-text">
+                    <i class="fas fa-brain"></i>
+                    <span>Processing with infinite power...</span>
+                </div>
+            </div>
+
+            <div id="chat-window" class="enhanced-chat">
+                <div class="welcome-message" id="welcome-msg">
+                    <div class="welcome-avatar">
+                        <div class="avatar-ring"></div>
+                        <span class="avatar-emoji">悟</span>
+                    </div>
+                    <div class="welcome-text">
+                        <h3>Domain Expansion Activated</h3>
+                        <p>Ready to demonstrate infinite power. What shall we create?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="input-area" class="enhanced-input">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <i class="fas fa-magic input-icon"></i>
+                        <input type="text" id="user-input" placeholder="Ask the strongest..." autocomplete="off">
+                        <button class="send-btn" id="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-suggestions">
+                        <button class="suggestion-chip" data-text="What are your abilities?">
+                            <i class="fas fa-star"></i>
+                            <span>Abilities</span>
+                        </button>
+                        <button class="suggestion-chip" data-text="Create an image of a cyberpunk city">
+                            <i class="fas fa-image"></i>
+                            <span>Generate Image</span>
+                        </button>
+                        <button class="suggestion-chip" data-text="Help me write a story">
+                            <i class="fas fa-pen-fancy"></i>
+                            <span>Write Story</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="action-panel">
+                    <div class="action-group primary">
+                        <button class="action-btn" id="image-btn" title="Generate Image">
+                            <i class="fas fa-palette"></i>
+                            <span>Image</span>
+                        </button>
+                        <button class="action-btn" id="engineer-btn" title="Prompt Engineer">
+                            <i class="fas fa-cogs"></i>
+                            <span>Engineer</span>
+                        </button>
+                    </div>
+                    <div class="action-group secondary">
+                        <button class="action-btn" id="prompt-btn" title="Save Prompt">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Save</span>
+                        </button>
+                        <button class="action-btn" id="speak-btn" title="Speak Last Reply">
+                            <i class="fas fa-volume-up"></i>
+                            <span>Speak</span>
+                        </button>
+                        <button class="action-btn danger" id="clear-btn" title="Clear Chat">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>Clear</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="model-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content enhanced-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-robot"></i> Select AI Model</h3>
+                <button class="modal-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="model-modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="prompt-library-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content enhanced-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-book-open"></i> Prompt Library</h3>
+                <button class="modal-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="library-header">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="prompt-search" placeholder="Search prompts...">
+                    </div>
+                </div>
+                <ul id="prompt-list" class="prompt-grid"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-prompt-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content enhanced-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Save New Prompt</h3>
+                <button class="modal-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="prompt-title">Prompt Title (Optional)</label>
+                    <input type="text" id="prompt-title" placeholder="e.g., 'Creative Story Starter'">
+                </div>
+                <div class="form-group">
+                    <label for="add-prompt-textarea">Prompt Content</label>
+                    <textarea id="add-prompt-textarea" placeholder="Enter your prompt here..." rows="6"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button id="add-prompt-save-btn" class="btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Prompt
+                    </button>
+                    <button class="modal-close-btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="engineer-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content enhanced-modal large">
+            <div class="modal-header">
+                <h3><i class="fas fa-magic"></i> Prompt Engineer Assistant</h3>
+                <button class="modal-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="engineer-modal-wrapper">
+                    <div class="engineer-intro">
+                        <p>I'll help you craft the perfect prompt through interactive questions.</p>
+                    </div>
+                    <div id="engineer-conversation" class="engineer-chat"></div>
+                    <div id="engineer-input-area" class="engineer-input">
+                        <input type="text" id="engineer-user-input" placeholder="Your response...">
+                        <button id="engineer-send-btn" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+
+    <script src="main_v2.js"></script>
+</body>
+</html>
